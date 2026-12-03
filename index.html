@@ -1,0 +1,246 @@
+<!--
+  Web Dev I - Lab Assignment 5 (Capstone)
+  Theme   : Real Estate Listing Platform
+  Author  : Yash
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DreamHome - find properties for sale and rent, meet our agents and get in touch.">
+  <title>DreamHome | Real Estate Listing Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header and navigation -->
+  <header class="site-header" id="top">
+    <a href="#top" class="brand">DreamHome</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#properties">Properties</a></li>
+        <li><a href="#agents">Agents</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Hero with search -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">Find Your Home</h1>
+        <p>Discover the best properties for sale and rent.</p>
+        <a href="#properties" class="btn">Browse Properties</a>
+      </div>
+      <form class="search-bar" action="#properties" method="get" aria-label="Property search">
+        <label for="location" class="sr-only">Location</label>
+        <input type="text" id="location" name="location" placeholder="Location">
+        <label for="price" class="sr-only">Price range</label>
+        <select id="price" name="price"><option>Price</option><option>Under $200,000</option><option>$200,000 - $500,000</option><option>Above $500,000</option></select>
+        <label for="beds" class="sr-only">Bedrooms</label>
+        <select id="beds" name="beds"><option>Bedrooms</option><option>1-2</option><option>3-4</option><option>5+</option></select>
+        <label for="type" class="sr-only">Property type</label>
+        <select id="type" name="type"><option>Type</option><option>House</option><option>Apartment</option><option>Villa</option></select>
+        <button type="submit" class="btn">Search</button>
+      </form>
+    </section>
+
+    <!-- Latest properties: filter sidebar + grid -->
+    <section id="properties" class="section" aria-labelledby="prop-title">
+      <h2 id="prop-title">Latest Properties</h2>
+      <div class="listing-layout">
+        <aside class="filters" aria-label="Property filters">
+          <h3>Filters</h3>
+          <fieldset>
+            <legend>Listing</legend>
+            <label><input type="checkbox" checked> For Sale</label>
+            <label><input type="checkbox" checked> For Rent</label>
+          </fieldset>
+          <fieldset>
+            <legend>Property type</legend>
+            <label><input type="checkbox"> House</label>
+            <label><input type="checkbox"> Apartment</label>
+            <label><input type="checkbox"> Villa</label>
+          </fieldset>
+          <fieldset>
+            <legend>Bedrooms</legend>
+            <label><input type="radio" name="bed-filter" checked> Any</label>
+            <label><input type="radio" name="bed-filter"> 2+</label>
+            <label><input type="radio" name="bed-filter"> 4+</label>
+          </fieldset>
+        </aside>
+        <div class="grid properties-grid">
+        <article class="card property">
+          <div class="card-img"><img src="images/property-1.jpg" alt="Modern two-storey villa with a swimming pool lit up at night" width="600" height="400" loading="lazy"><span class="tag">For Sale</span></div>
+          <div class="card-body">
+            <h3>Modern Family Villa</h3>
+            <p class="muted">Gurugram, Haryana</p>
+            <p class="specs">4 Beds | 3 Baths | 2,400 sq ft</p>
+            <p class="price">$420,000</p>
+            <a href="#contact" class="btn btn-small">View Details</a>
+          </div>
+        </article>
+        <article class="card property">
+          <div class="card-img"><img src="images/property-2.jpg" alt="Apartment building with balconies and trees" width="600" height="400" loading="lazy"><span class="tag">For Sale</span></div>
+          <div class="card-body">
+            <h3>City View Apartment</h3>
+            <p class="muted">Noida, Uttar Pradesh</p>
+            <p class="specs">2 Beds | 2 Baths | 1,150 sq ft</p>
+            <p class="price">$185,000</p>
+            <a href="#contact" class="btn btn-small">View Details</a>
+          </div>
+        </article>
+        <article class="card property">
+          <div class="card-img"><img src="images/property-3.jpg" alt="Single-storey house with a green lawn and flower beds" width="600" height="400" loading="lazy"><span class="tag">For Sale</span></div>
+          <div class="card-body">
+            <h3>Green Garden Home</h3>
+            <p class="muted">Dehradun, Uttarakhand</p>
+            <p class="specs">3 Beds | 2 Baths | 1,800 sq ft</p>
+            <p class="price">$260,000</p>
+            <a href="#contact" class="btn btn-small">View Details</a>
+          </div>
+        </article>
+        <article class="card property">
+          <div class="card-img"><img src="images/property-4.jpg" alt="Penthouse living room with floor-to-ceiling windows and a city skyline view" width="600" height="400" loading="lazy"><span class="tag">For Sale</span></div>
+          <div class="card-body">
+            <h3>Luxury Penthouse</h3>
+            <p class="muted">Mumbai, Maharashtra</p>
+            <p class="specs">4 Beds | 4 Baths | 3,100 sq ft</p>
+            <p class="price">$890,000</p>
+            <a href="#contact" class="btn btn-small">View Details</a>
+          </div>
+        </article>
+        <article class="card property">
+          <div class="card-img"><img src="images/property-5.jpg" alt="Small yellow cottage surrounded by trees" width="600" height="400" loading="lazy"><span class="tag">For Rent</span></div>
+          <div class="card-body">
+            <h3>Cosy Starter House</h3>
+            <p class="muted">Jaipur, Rajasthan</p>
+            <p class="specs">2 Beds | 1 Bath | 950 sq ft</p>
+            <p class="price">$1,200/mo</p>
+            <a href="#contact" class="btn btn-small">View Details</a>
+          </div>
+        </article>
+        <article class="card property">
+          <div class="card-img"><img src="images/property-6.jpg" alt="Heritage bungalow with a lit garden and white garden chairs" width="600" height="400" loading="lazy"><span class="tag">For Rent</span></div>
+          <div class="card-body">
+            <h3>Heritage Style Bungalow</h3>
+            <p class="muted">Lucknow, Uttar Pradesh</p>
+            <p class="specs">5 Beds | 4 Baths | 3,600 sq ft</p>
+            <p class="price">$2,400/mo</p>
+            <a href="#contact" class="btn btn-small">View Details</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image gallery -->
+    <section class="section alt" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Property Gallery</h2>
+      <ul class="gallery"><li><img src="images/beach-villa.jpg" alt="Beachfront villa with a swimming pool and sun loungers" width="600" height="400" loading="lazy"></li><li><img src="images/property-1.jpg" alt="Modern two-storey villa with a swimming pool lit up at night" width="600" height="400" loading="lazy"></li><li><img src="images/property-6.jpg" alt="Heritage bungalow with a lit garden and white garden chairs" width="600" height="400" loading="lazy"></li><li><img src="images/property-4.jpg" alt="Penthouse living room with floor-to-ceiling windows and a city skyline view" width="600" height="400" loading="lazy"></li></ul>
+    </section>
+
+    <!-- Agents -->
+    <section id="agents" class="section" aria-labelledby="agents-title">
+      <h2 id="agents-title">Featured Agents</h2>
+      <div class="grid agents-grid">
+        <article class="card agent">
+          <img src="images/agent-1.jpg" alt="Portrait of agent John Carter smiling in a light blue shirt" width="240" height="240">
+          <h3>John Carter</h3><p class="muted">Senior Agent</p>
+          <p>10+ years of experience in luxury properties.</p>
+        </article>
+        <article class="card agent">
+          <img src="images/agent-2.jpg" alt="Portrait of agent David Miller in a dark jacket" width="240" height="240">
+          <h3>David Miller</h3><p class="muted">Property Specialist</p>
+          <p>Expert in family homes and apartments.</p>
+        </article>
+        <article class="card agent">
+          <img src="images/agent-3.jpg" alt="Portrait of agent Michael Lee in a blue suit" width="240" height="240">
+          <h3>Michael Lee</h3><p class="muted">Commercial Expert</p>
+          <p>Specialist in commercial and investment properties.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Why choose us -->
+    <section id="why-us" class="section" aria-labelledby="why-title">
+      <h2 id="why-title">Why Choose Us</h2>
+      <ul class="grid why-grid">
+        <li class="card why"><span class="icon" aria-hidden="true">&#127942;</span><h3>Trusted Experts</h3><p>Our agents are certified and highly experienced.</p></li>
+        <li class="card why"><span class="icon" aria-hidden="true">&#128172;</span><h3>24/7 Support</h3><p>We are always available to assist you.</p></li>
+        <li class="card why"><span class="icon" aria-hidden="true">&#128269;</span><h3>Wide Selection</h3><p>Find properties that match your needs and budget.</p></li>
+        <li class="card why"><span class="icon" aria-hidden="true">&#128176;</span><h3>Best Deals</h3><p>Get the best prices and exclusive offers.</p></li>
+      </ul>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats" aria-label="Company statistics">
+      <dl>
+        <div><dt>Properties Sold</dt><dd>1,200+</dd></div>
+        <div><dt>Happy Clients</dt><dd>350</dd></div>
+        <div><dt>Years Experience</dt><dd>15</dd></div>
+        <div><dt>Expert Agents</dt><dd>30</dd></div>
+      </dl>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="section" aria-labelledby="blog-title">
+      <h2 id="blog-title">Latest Blog Posts</h2>
+      <div class="grid blog-grid">
+        <article class="card">
+          <img src="images/beach-villa.jpg" alt="Beachfront villa with a swimming pool" width="600" height="400" loading="lazy">
+          <div class="card-body"><h3>5 Tips for First-Time Buyers</h3><p>Simple steps to plan your budget and choose the right home.</p><a href="#blog">Read more</a></div>
+        </article>
+        <article class="card">
+          <img src="images/property-2.jpg" alt="Apartment building with balconies" width="600" height="400" loading="lazy">
+          <div class="card-body"><h3>Rent or Buy: What Is Better?</h3><p>A quick comparison to help you decide.</p><a href="#blog">Read more</a></div>
+        </article>
+        <article class="card">
+          <img src="images/property-4.jpg" alt="Penthouse living room with city skyline view" width="600" height="400" loading="lazy">
+          <div class="card-body"><h3>How to Stage Your Home</h3><p>Easy ideas to make your property stand out.</p><a href="#blog">Read more</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact form -->
+    <section id="contact" class="section alt" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact an Agent</h2>
+      <form class="contact-form" action="#" method="post">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        <label for="interest">I am interested in</label>
+        <select id="interest" name="interest" required><option value="">Choose one</option><option>Buying</option><option>Renting</option><option>Selling</option></select>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Tell us what you are looking for" required></textarea>
+        <button type="submit" class="btn">Send Inquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="brand">DreamHome</p>
+      <ul class="footer-links">
+        <li><a href="mailto:yashsaini4407@gmail.com">yashsaini4407@gmail.com</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <ul class="social">
+        <li><a href="#top" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4 2-4 4.2V8H8v3.5h2V22h4V11.5h2.6L17 8z"/></svg></a></li>
+        <li><a href="#top" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a></li>
+        <li><a href="#top" aria-label="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg></a></li>
+      </ul>
+    </div>
+    <p class="copy">&copy; 2026 DreamHome. Built by Yash, K.R. Mangalam University.</p>
+  </footer>
+</body>
+</html>
